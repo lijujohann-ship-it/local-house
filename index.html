@@ -68,12 +68,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
 .bar{position:fixed;inset:auto 0 0 0;display:flex;gap:.6rem;padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom,0px));background:var(--indigo);box-shadow:0 -1px 0 rgba(255,255,255,.12);z-index:5}
 .bar .btn{flex:1;padding:.75rem .5rem}
 @media(min-width:760px){.bar{display:none}body{padding-bottom:0}}
-.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
-.js .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
+
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.05em 0 .16em;margin-bottom:-.16em}
+.w>span{display:inline-block;will-change:transform}
+.prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--saffron,#a9772e);transform-origin:0 50%;transform:scaleX(0);z-index:20;pointer-events:none}
+.btn{will-change:transform}
+.item{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.item:hover{transform:translateX(10px)}html[dir=rtl] .item:hover{transform:translateX(-10px)}.item:hover b{color:var(--teal)}
 </style>
 </head>
 <body>
+<div class="prog" aria-hidden="true"></div>
 <div class="top">
 <header><div class="wrap"><a class="logo" href="#" data-ar="لوكال هاوس">Local House</a><nav><a href="#menu" data-ar="القائمة">Menu</a><a href="#visit" data-ar="زورونا">Visit</a><button id="lang" type="button" aria-label="Switch language">العربية</button></nav></div></header>
 <section class="hero"><div class="wrap">
@@ -85,7 +92,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
 <p class="rating"><b aria-hidden="true">★★★★★</b> <span data-ar="٤٫٥ من ٥ من ١٬٢٦٠ تقييماً على قوقل">4.5 out of 5 from 1,260 Google reviews</span></p>
 </div>
 <div class="scene" aria-hidden="true">
-<svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg"><circle cx="232" cy="96" r="46" fill="#d79a1f" opacity=".9"/><circle cx="232" cy="96" r="64" fill="none" stroke="#d79a1f" opacity=".35"/><rect x="14" y="236" width="272" height="112" rx="4" fill="#e9dfcc"/><rect x="108" y="96" width="84" height="144" fill="#e9dfcc"/><rect x="101" y="84" width="98" height="13" fill="#d9cdb4"/><rect x="112" y="70" width="76" height="14" fill="#e9dfcc"/><g fill="#1a2444"><rect x="121" y="112" width="9" height="44" rx="4"/><rect x="145" y="112" width="9" height="44" rx="4"/><rect x="169" y="112" width="9" height="44" rx="4"/><rect x="121" y="168" width="9" height="44" rx="4"/><rect x="145" y="168" width="9" height="44" rx="4"/><rect x="169" y="168" width="9" height="44" rx="4"/><path d="M130 348v-56a20 20 0 0 1 40 0v56z"/><path d="M40 348v-40a13 13 0 0 1 26 0v40z"/><path d="M234 348v-40a13 13 0 0 1 26 0v40z"/></g><rect x="0" y="346" width="300" height="6" fill="#d79a1f"/></svg>
+<svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg"><circle class="sun" cx="232" cy="96" r="46" fill="#d79a1f" opacity=".9"/><circle class="halo" cx="232" cy="96" r="64" fill="none" stroke="#d79a1f" opacity=".35"/><g class="cl" fill="#f6f1e7" opacity=".16"><ellipse cx="62" cy="64" rx="36" ry="9"/><ellipse cx="86" cy="58" rx="22" ry="8"/></g><g class="cl" fill="#f6f1e7" opacity=".12"><ellipse cx="238" cy="190" rx="30" ry="8"/><ellipse cx="218" cy="185" rx="18" ry="7"/></g><rect class="bld" x="14" y="236" width="272" height="112" rx="4" fill="#e9dfcc"/><rect class="twr" x="108" y="96" width="84" height="144" fill="#e9dfcc"/><rect class="twr" x="101" y="84" width="98" height="13" fill="#d9cdb4"/><rect class="twr" x="112" y="70" width="76" height="14" fill="#e9dfcc"/><g class="slits" fill="#1a2444"><rect x="121" y="112" width="9" height="44" rx="4"/><rect x="145" y="112" width="9" height="44" rx="4"/><rect x="169" y="112" width="9" height="44" rx="4"/><rect x="121" y="168" width="9" height="44" rx="4"/><rect x="145" y="168" width="9" height="44" rx="4"/><rect x="169" y="168" width="9" height="44" rx="4"/><path d="M130 348v-56a20 20 0 0 1 40 0v56z"/><path d="M40 348v-40a13 13 0 0 1 26 0v40z"/><path d="M234 348v-40a13 13 0 0 1 26 0v40z"/></g><rect x="0" y="346" width="300" height="6" fill="#d79a1f"/></svg>
 </div>
 </div></section>
 <svg class="pat" aria-hidden="true"><defs><pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 3 21 12 12 21 3 12Z" fill="none" stroke="#d79a1f" stroke-opacity=".55"/></pattern></defs><rect width="100%" height="24" fill="url(#p)"/></svg>
@@ -126,7 +133,39 @@ var D=document,R=D.documentElement,ar=false;R.classList.add('js');
 function badge(){var h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Dubai'}).format(new Date())%24,o=h>=8&&h<22,b=D.getElementById('open');b.className='badge'+(o?'':' closed');D.getElementById('openTxt').textContent=ar?(o?'مفتوح الآن · يغلق ١٠ مساءً':'مغلق الآن · يفتح ٨ صباحاً'):(o?'Open now · closes 10pm':'Closed now · opens 8am')}
 function setLang(a){ar=a;R.lang=a?'ar':'en';R.dir=a?'rtl':'ltr';D.querySelectorAll('[data-ar]').forEach(function(e){if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=a?e.dataset.ar:e.dataset.en});D.getElementById('lang').textContent=a?'English':'العربية';badge()}
 D.getElementById('lang').onclick=function(){setLang(!ar)};badge();
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});D.querySelectorAll('.rv').forEach(function(e){io.observe(e)})}else{D.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+if(typeof gsap==='undefined'||typeof ScrollTrigger==='undefined'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+gsap.registerPlugin(ScrollTrigger);
+
+function split(el){var t=el.textContent.trim().split(/\s+/);el.innerHTML=t.map(function(w){return '<span class="w"><span>'+w+'</span></span>'}).join(' ');return el.querySelectorAll('.w>span')}
+function magnet(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.3,overwrite:'auto'})});b.addEventListener('pointerleave',function(){gsap.to(b,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'})})})}
+
+var q=function(s){return document.querySelectorAll(s)};
+var words=split(q('.hero h1')[0]);
+var tl=gsap.timeline({defaults:{ease:'power3.out'}});
+tl.from('.badge',{y:16,opacity:0,duration:.6,clearProps:'all'})
+ .from(words,{yPercent:115,duration:1,stagger:.07},'-=.3')
+ .from('.hero p:not(.rating)',{y:24,opacity:0,duration:.8,clearProps:'all'},'-=.5')
+ .from('.hero .btn',{y:24,opacity:0,duration:.7,stagger:.12,clearProps:'transform,opacity'},'-=.5')
+ .from('.rating',{opacity:0,y:12,duration:.7,clearProps:'all'},'-=.4');
+gsap.from('.sun',{y:110,opacity:0,duration:2,ease:'power2.out',delay:.2});
+gsap.from('.halo',{scale:.4,opacity:0,svgOrigin:'232 96',duration:2,ease:'power2.out',delay:.5});
+gsap.to('.halo',{scale:1.14,svgOrigin:'232 96',duration:3.2,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2.5});
+gsap.from('.twr',{y:28,opacity:0,duration:1.1,stagger:.12,ease:'power3.out',delay:.4});
+gsap.from('.bld',{opacity:0,duration:1,delay:.2});
+gsap.fromTo('.slits rect',{opacity:.25},{opacity:1,duration:1.6,stagger:{each:.2,yoyo:true,repeat:-1},ease:'sine.inOut',delay:1.4});
+q('.cl').forEach(function(c,i){gsap.to(c,{x:i?-36:44,duration:10+i*3,yoyo:true,repeat:-1,ease:'sine.inOut'})});
+gsap.to('#p',{attr:{x:24},duration:3,repeat:-1,ease:'none'});
+gsap.to('.scene',{yPercent:-10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero h1',{yPercent:-6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.prog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+q('.block h2,.block .lead').forEach(function(el){gsap.from(el,{y:44,opacity:0,duration:.9,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
+['.group h3','.item','.note','.facts li','.info > div'].forEach(function(s){ScrollTrigger.batch(s,{start:'top 92%',once:true,onEnter:function(b){gsap.from(b,{y:34,opacity:0,scale:s==='.facts li'?.85:1,duration:.8,stagger:.09,ease:'power3.out',clearProps:'all'})}})});
+magnet();
+})();
 </script>
 </body>
 </html>
