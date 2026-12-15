@@ -1,102 +1,132 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local House Restaurant – Al Fahidi, Dubai</title>
+<title>Local House Restaurant – Al Fahidi, Dubai | لوكال هاوس</title>
 <meta name="description" content="Middle Eastern breakfast, lunch and dinner inside one of the oldest houses in Al Fahidi, Dubai. Home of the camel burger. Open daily 8am to 10pm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hanken+Grotesk:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Local House Restaurant","servesCuisine":"Middle Eastern","telephone":"+971544711100","priceRange":"AED 50-100","openingHours":"Mo-Su 08:00-22:00","hasMap":"https://maps.google.com/maps?cid=18312004809241168102","address":{"@type":"PostalAddress","streetAddress":"51-65 Al Fahidi St, Al Fahidi","addressLocality":"Bur Dubai","addressRegion":"Dubai","addressCountry":"AE"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.5","reviewCount":"1260"}}</script>
 <style>
-:root{--bg:#f6f3ee;--ink:#1b2133;--muted:#5d6272;--indigo:#1f2a4a;--teal:#0f7c7c;--saffron:#d79a1f;--line:#ddd7cc;--on-dark:#f6f3ee}
-@media (prefers-color-scheme:dark){:root{--bg:#121724;--ink:#eee9e0;--muted:#a3a8b8;--indigo:#0c111d;--teal:#3cb8b0;--saffron:#e8b64a;--line:#2a3144}}
+:root{--bg:#f6f1e7;--ink:#1b2133;--muted:#5d6272;--indigo:#1a2444;--teal:#0f7c7c;--saffron:#d79a1f;--line:#ddd5c4;--lime:#efe6d3;--on-dark:#f6f1e7}
+@media (prefers-color-scheme:dark){:root{--bg:#10141f;--ink:#eee8dc;--muted:#a3a8b8;--indigo:#0a0e19;--teal:#3cb8b0;--saffron:#e8b64a;--line:#283047;--lime:#1b2233}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Hanken Grotesk",system-ui,sans-serif}
-h1,h2,h3{font-family:Amiri,Georgia,serif;margin:0;line-height:1.1}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 "Hanken Grotesk",system-ui,sans-serif;padding-bottom:4.5rem}
+html[dir=rtl] body{font-family:Tajawal,"Hanken Grotesk",sans-serif}
+h1,h2,h3,.logo{font-family:Amiri,Georgia,serif;margin:0;line-height:1.12}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
-header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:1.1rem;padding-bottom:1.1rem}
-.logo{font:700 1.6rem Amiri,serif;text-decoration:none}
-nav a{margin-left:1.4rem;text-decoration:none;color:var(--muted);font-weight:500}
-nav a:hover{color:var(--ink)}
-.hero .wrap{display:grid;gap:2.5rem;align-items:center;padding-top:1.5rem;padding-bottom:4rem}
-.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700}
-.hero p{max-width:36ch;color:var(--muted);font-size:1.15rem;margin:1.2rem 0 1.8rem}
+.top{background:var(--indigo);color:var(--on-dark)}
+.top header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:1rem;padding-bottom:1rem;gap:1rem}
+.logo{font-weight:700;font-size:1.7rem;text-decoration:none}
+nav{display:flex;align-items:center;gap:1.3rem}
+nav a{text-decoration:none;opacity:.8;font-weight:500}
+nav a:hover{opacity:1}
+#lang{background:none;border:1px solid rgba(255,255,255,.35);color:inherit;border-radius:999px;padding:.3rem .9rem;font:inherit;cursor:pointer}
+.hero .wrap{display:grid;gap:2rem;align-items:center;padding-top:1.5rem;padding-bottom:3.5rem}
+.badge{display:inline-flex;align-items:center;gap:.5rem;padding:.3rem .9rem;border-radius:999px;background:rgba(255,255,255,.1);font-size:.95rem;margin-bottom:1.2rem}
+.badge i{width:.6rem;height:.6rem;border-radius:50%;background:#7ee0a2}
+.badge.closed i{background:#f0a35e}
+.hero h1{font-size:clamp(2.5rem,7.5vw,4.6rem);font-weight:700}
+.hero p{max-width:38ch;color:#cfd3df;font-size:1.15rem;margin:1.2rem 0 1.8rem}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem}
-.btn{display:inline-block;padding:.85rem 1.5rem;font-weight:600;text-decoration:none;border-radius:999px;background:var(--teal);color:#fff}
-.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
-.btn:hover{filter:brightness(1.1)}
-@media (prefers-color-scheme:dark){.btn{color:#0c111d}}
-.arch{width:min(100%,340px);aspect-ratio:3/4;margin:0 auto;border-radius:999px 999px 0 0;background:radial-gradient(circle at 50% 100%,transparent 0 34%,rgba(215,154,31,.35) 34.5% 36%,transparent 36.5% 48%,rgba(215,154,31,.25) 48.5% 50%,transparent 50.5%),var(--indigo);color:var(--on-dark);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;box-shadow:0 0 0 8px var(--bg),0 0 0 10px var(--saffron)}
-.arch b{font:700 2.4rem/1 Amiri,serif}
-.arch span{margin-top:.8rem;font-size:1rem;opacity:.85}
-.rating{margin-top:2rem;color:var(--muted);font-size:.98rem}
-.rating strong{color:var(--ink)}
-@media(min-width:820px){.hero .wrap{grid-template-columns:1.2fr .8fr}}
-section.block{padding:4rem 0;border-top:1px solid var(--line)}
+.btn{display:inline-block;padding:.85rem 1.6rem;font-weight:600;text-decoration:none;border-radius:999px;background:var(--saffron);color:#1b2133;text-align:center}
+.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.btn:hover{filter:brightness(1.08)}
+.scene{width:min(100%,380px);margin:0 auto}
+.scene svg{display:block;width:100%;height:auto}
+.rating{margin-top:1.8rem;color:#cfd3df;font-size:.98rem}
+.rating b{color:var(--saffron);letter-spacing:.1em}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.25fr .75fr}}
+.pat{display:block;width:100%;height:24px;background:var(--indigo)}
+section.block{padding:4.5rem 0}
 h2{font-size:clamp(2rem,5vw,3rem);font-weight:700}
-.lead{color:var(--muted);max-width:52ch;margin:.8rem 0 0}
-dl{margin:2rem 0 0}
-.row{display:grid;gap:.2rem;padding:1.15rem 0;border-top:1px solid var(--line)}
-dt{font:700 1.5rem Amiri,serif}
-dd{margin:0;color:var(--muted);max-width:50ch}
-@media(min-width:760px){.row{grid-template-columns:2fr 3fr;gap:2rem}}
-.note{margin-top:1.5rem;color:var(--muted)}
-.visit{background:var(--indigo);color:var(--on-dark);border-top:0}
-.visit .lead,.visit dd{color:#c7cad6}
-.visit .row{border-color:rgba(255,255,255,.16)}
-.visit .btn{background:var(--saffron);color:#1b2133}
-.visit .btn.alt{background:transparent;color:var(--on-dark);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.lead{color:var(--muted);max-width:52ch;margin:.7rem 0 0}
+.group{margin-top:2.6rem}
+.group h3{font-size:1.15rem;font-family:"Hanken Grotesk",sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--teal);font-weight:600}
+html[dir=rtl] .group h3{font-family:Tajawal,sans-serif;letter-spacing:0}
+.item{display:grid;gap:.1rem;padding:1.1rem 0;border-bottom:1px dashed var(--line)}
+.item b{font:700 1.55rem Amiri,serif}
+.item span{color:var(--muted);max-width:52ch}
+@media(min-width:760px){.item{grid-template-columns:2fr 3fr;gap:2rem;align-items:baseline}}
+.note{margin-top:2rem;padding:1rem 1.25rem;background:var(--lime);border-radius:12px;color:var(--muted)}
+.visit{background:var(--indigo);color:var(--on-dark)}
+.visit .lead{color:#c7cad6}
 .facts{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 2rem;padding:0;list-style:none}
-.facts li{padding:.35rem .9rem;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);font-size:.95rem}
+.facts li{padding:.35rem .95rem;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);font-size:.95rem}
+.info{display:grid;gap:0;margin:0 0 2rem}
+.info div{display:grid;gap:.1rem;padding:1rem 0;border-top:1px solid rgba(255,255,255,.16)}
+.info dt{font:700 1.4rem Amiri,serif;color:var(--saffron)}
+.info dd{margin:0;color:#d6d9e3}
+@media(min-width:760px){.info div{grid-template-columns:1fr 2fr;gap:2rem}}
 footer{padding:2rem 0;color:var(--muted);font-size:.95rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.bar{position:fixed;inset:auto 0 0 0;display:flex;gap:.6rem;padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom,0px));background:var(--indigo);box-shadow:0 -1px 0 rgba(255,255,255,.12);z-index:5}
+.bar .btn{flex:1;padding:.75rem .5rem}
+@media(min-width:760px){.bar{display:none}body{padding-bottom:0}}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="#">Local House</a><nav><a href="#menu">Menu</a><a href="#visit">Visit</a></nav></div></header>
-<main>
+<div class="top">
+<header><div class="wrap"><a class="logo" href="#" data-ar="لوكال هاوس">Local House</a><nav><a href="#menu" data-ar="القائمة">Menu</a><a href="#visit" data-ar="زورونا">Visit</a><button id="lang" type="button" aria-label="Switch language">العربية</button></nav></div></header>
 <section class="hero"><div class="wrap">
 <div>
-<h1>Breakfast to dinner, inside one of Al Fahidi’s oldest houses.</h1>
-<p>Middle Eastern food, Arabic coffee and the camel burger that started it all, served from 8am to 10pm every day.</p>
-<div class="btns"><a class="btn" href="tel:+971544711100">Call to book</a><a class="btn alt" href="#menu">See what to order</a></div>
-<p class="rating"><strong>4.5 out of 5</strong> from 1,260 Google reviews</p>
+<span class="badge" id="open"><i></i><span id="openTxt"></span></span>
+<h1 data-ar="من الفطور إلى العشاء، داخل أحد أقدم بيوت الفهيدي.">Breakfast to dinner, inside one of Al Fahidi’s oldest houses.</h1>
+<p data-ar="مأكولات شرق أوسطية وقهوة عربية وبرجر الجمل الذي بدأ كل شيء، يومياً من ٨ صباحاً حتى ١٠ مساءً.">Middle Eastern food, Arabic coffee and the camel burger that started it all, served from 8am to 10pm every day.</p>
+<div class="btns"><a class="btn" href="tel:+971544711100" data-ar="اتصل للحجز">Call to book</a><a class="btn alt" href="#menu" data-ar="تعرف على القائمة">See what to order</a></div>
+<p class="rating"><b aria-hidden="true">★★★★★</b> <span data-ar="٤٫٥ من ٥ من ١٬٢٦٠ تقييماً على قوقل">4.5 out of 5 from 1,260 Google reviews</span></p>
 </div>
-<div class="arch" aria-hidden="true"><b>Local House</b><span>Al Fahidi, Bur Dubai<br>Open daily 8am–10pm</span></div>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg"><circle cx="232" cy="96" r="46" fill="#d79a1f" opacity=".9"/><circle cx="232" cy="96" r="64" fill="none" stroke="#d79a1f" opacity=".35"/><rect x="14" y="236" width="272" height="112" rx="4" fill="#e9dfcc"/><rect x="108" y="96" width="84" height="144" fill="#e9dfcc"/><rect x="101" y="84" width="98" height="13" fill="#d9cdb4"/><rect x="112" y="70" width="76" height="14" fill="#e9dfcc"/><g fill="#1a2444"><rect x="121" y="112" width="9" height="44" rx="4"/><rect x="145" y="112" width="9" height="44" rx="4"/><rect x="169" y="112" width="9" height="44" rx="4"/><rect x="121" y="168" width="9" height="44" rx="4"/><rect x="145" y="168" width="9" height="44" rx="4"/><rect x="169" y="168" width="9" height="44" rx="4"/><path d="M130 348v-56a20 20 0 0 1 40 0v56z"/><path d="M40 348v-40a13 13 0 0 1 26 0v40z"/><path d="M234 348v-40a13 13 0 0 1 26 0v40z"/></g><rect x="0" y="346" width="300" height="6" fill="#d79a1f"/></svg>
+</div>
 </div></section>
+<svg class="pat" aria-hidden="true"><defs><pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 3 21 12 12 21 3 12Z" fill="none" stroke="#d79a1f" stroke-opacity=".55"/></pattern></defs><rect width="100%" height="24" fill="url(#p)"/></svg>
+</div>
 
+<main>
 <section class="block" id="menu"><div class="wrap">
-<h2>What to order</h2>
-<p class="lead">A short list of the dishes guests come back for.</p>
-<dl>
-<div class="row"><dt>Camel burger</dt><dd>Local House was the first eatery in Dubai to make it popular.</dd></div>
-<div class="row"><dt>Kofta kebab Aleppo</dt><dd>A house signature, best shared at the table.</dd></div>
-<div class="row"><dt>Hummus Beiruty</dt><dd>A classic starter to go with fresh bread.</dd></div>
-<div class="row"><dt>Watermelon salad</dt><dd>A light, fresh plate for a warm day on the rooftop.</dd></div>
-<div class="row"><dt>Arabic breakfast</dt><dd>Live regag, kameer bread and luqaimat, made fresh in the morning.</dd></div>
-<div class="row"><dt>Arabic coffee</dt><dd>Served the traditional way, to finish any meal.</dd></div>
-</dl>
-<p class="note">There is also a large vegetarian and vegan selection, and a children’s menu.</p>
+<h2 class="rv" data-ar="ماذا تطلب">What to order</h2>
+<p class="lead rv" data-ar="الأطباق التي يعود إليها الضيوف.">The dishes guests come back for.</p>
+<div class="group rv"><h3 data-ar="الأطباق المميزة">Signatures</h3>
+<div class="item"><b data-ar="برجر الجمل">Camel burger</b><span data-ar="أول مطعم في دبي جعله مشهوراً.">The first eatery in Dubai to make it popular.</span></div>
+<div class="item"><b data-ar="كفتة كباب حلب">Kofta kebab Aleppo</b><span data-ar="طبق مميز من المطعم، الأفضل للمشاركة.">A house signature, best shared at the table.</span></div>
+<div class="item"><b data-ar="حمص بيروتي">Hummus Beiruty</b><span data-ar="مقبّل كلاسيكي مع خبز طازج.">A classic starter to go with fresh bread.</span></div>
+<div class="item"><b data-ar="سلطة البطيخ">Watermelon salad</b><span data-ar="طبق خفيف ومنعش على السطح.">A light, fresh plate for a warm day on the rooftop.</span></div></div>
+<div class="group rv"><h3 data-ar="الفطور والحلويات">Breakfast and sweets</h3>
+<div class="item"><b data-ar="فطور عربي">Arabic breakfast</b><span data-ar="رقاق حي وخبز كمير ولقيمات، يُحضّر طازجاً كل صباح.">Live regag, kameer bread and luqaimat, made fresh each morning.</span></div>
+<div class="item"><b data-ar="قهوة عربية">Arabic coffee</b><span data-ar="تُقدَّم بالطريقة التقليدية لختام أي وجبة.">Served the traditional way, to finish any meal.</span></div></div>
+<p class="note rv" data-ar="خيارات نباتية وفيغن كثيرة، وقائمة للأطفال.">Plenty of vegetarian and vegan dishes, and a kids’ menu.</p>
 </div></section>
 
 <section class="block visit" id="visit"><div class="wrap">
-<h2>Visit us</h2>
-<p class="lead">Find the colorful rooftop verandah above the old house, or take a table inside.</p>
-<ul class="facts"><li>Rooftop seating</li><li>Free Wi-Fi</li><li>Kids’ menu and high chairs</li><li>Wheelchair accessible</li><li>Reservations accepted</li></ul>
-<dl>
-<div class="row"><dt>Address</dt><dd>Local House, 51–65 Al Fahidi St, Al Fahidi, Bur Dubai, Dubai</dd></div>
-<div class="row"><dt>Hours</dt><dd>Every day, 8am to 10pm</dd></div>
-<div class="row"><dt>Phone</dt><dd><a href="tel:+971544711100">+971 54 471 1100</a></dd></div>
-<div class="row"><dt>Good to know</dt><dd>Dinner reservations are recommended. Paid street parking is nearby.</dd></div>
+<h2 class="rv" data-ar="زورونا">Visit us</h2>
+<p class="lead rv" data-ar="اصعد إلى الشرفة الملوّنة فوق البيت القديم، أو اختر طاولة في الداخل.">Climb to the colorful rooftop verandah, or take a table inside.</p>
+<ul class="facts rv"><li data-ar="جلسات على السطح">Rooftop seating</li><li data-ar="واي فاي مجاني">Free Wi-Fi</li><li data-ar="قائمة وكراسي للأطفال">Kids’ menu and high chairs</li><li data-ar="مهيّأ لذوي الإعاقة">Wheelchair accessible</li><li data-ar="الحجز متاح">Reservations accepted</li></ul>
+<dl class="info rv">
+<div><dt data-ar="العنوان">Address</dt><dd data-ar="لوكال هاوس، ٥١–٦٥ شارع الفهيدي، الفهيدي، بر دبي">Local House, 51–65 Al Fahidi St, Al Fahidi, Bur Dubai, Dubai</dd></div>
+<div><dt data-ar="ساعات العمل">Hours</dt><dd data-ar="يومياً من ٨ صباحاً إلى ١٠ مساءً">Every day, 8am to 10pm</dd></div>
+<div><dt data-ar="الهاتف">Phone</dt><dd><a href="tel:+971544711100" dir="ltr">+971 54 471 1100</a></dd></div>
+<div><dt data-ar="ملاحظات">Good to know</dt><dd data-ar="يُفضَّل حجز العشاء. يتوفر موقف مدفوع في الشارع.">Dinner reservations are recommended. Paid street parking is nearby.</dd></div>
 </dl>
-<div class="btns" style="margin-top:2rem"><a class="btn" href="tel:+971544711100">Call to book</a><a class="btn alt" href="https://maps.google.com/maps?cid=18312004809241168102">Get directions</a></div>
+<div class="btns"><a class="btn" href="tel:+971544711100" data-ar="اتصل للحجز">Call to book</a><a class="btn alt" href="https://maps.google.com/maps?cid=18312004809241168102" data-ar="الاتجاهات">Get directions</a></div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>&copy; 2026 Local House Restaurant</span><span>Al Fahidi, Dubai</span></div></footer>
+<footer><div class="wrap"><span>&copy; 2026 Local House Restaurant</span><span data-ar="الفهيدي، دبي">Al Fahidi, Dubai</span></div></footer>
+<div class="bar"><a class="btn" href="tel:+971544711100" data-ar="اتصل للحجز">Call to book</a><a class="btn alt" href="https://maps.google.com/maps?cid=18312004809241168102" data-ar="الاتجاهات">Get directions</a></div>
+<script>
+var D=document,R=D.documentElement,ar=false;R.classList.add('js');
+function badge(){var h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Dubai'}).format(new Date())%24,o=h>=8&&h<22,b=D.getElementById('open');b.className='badge'+(o?'':' closed');D.getElementById('openTxt').textContent=ar?(o?'مفتوح الآن · يغلق ١٠ مساءً':'مغلق الآن · يفتح ٨ صباحاً'):(o?'Open now · closes 10pm':'Closed now · opens 8am')}
+function setLang(a){ar=a;R.lang=a?'ar':'en';R.dir=a?'rtl':'ltr';D.querySelectorAll('[data-ar]').forEach(function(e){if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=a?e.dataset.ar:e.dataset.en});D.getElementById('lang').textContent=a?'English':'العربية';badge()}
+D.getElementById('lang').onclick=function(){setLang(!ar)};badge();
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});D.querySelectorAll('.rv').forEach(function(e){io.observe(e)})}else{D.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})}
+</script>
 </body>
 </html>
